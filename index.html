@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layered Stroke Text</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="controls">
+        <h1>Layered strokes</h1>
+        <label>
+          Text
+          <textarea id="textInput" rows="6" placeholder="Enter text (multiple lines supported)">STROKE</textarea>
+        </label>
+        <label>
+          Font
+          <select id="fontSelect">
+            <option value="sans-serif">Sans-serif</option>
+            <option value="serif">Serif</option>
+            <option value="monospace">Monospace</option>
+            <option value="Arial">Arial</option>
+            <option value="Helvetica">Helvetica</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="Verdana">Verdana</option>
+            <option value="Courier New">Courier New</option>
+            <option value="Impact">Impact</option>
+            <option value="Trebuchet MS">Trebuchet MS</option>
+            <option value="custom">Custom (upload)</option>
+          </select>
+        </label>
+        <label class="font-upload-row" id="fontUploadRow">
+          <span>Upload font</span>
+          <input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2" />
+          <span class="font-file-name" id="fontFileName"></span>
+        </label>
+        <label>
+          Stroke layers
+          <input type="number" id="layerCount" min="0" max="50" value="6" />
+        </label>
+        <label>
+          Stroke width per layer
+          <input type="number" id="strokeWidth" min="1" max="20" value="3" step="0.5" />
+        </label>
+        <fieldset class="colors">
+          <legend>Stroke colors</legend>
+          <label class="color-row">
+            <span>Color 1</span>
+            <input type="color" id="color1" value="#000000" />
+            <input type="text" id="color1Hex" value="#000000" class="hex" />
+          </label>
+          <label class="color-row">
+            <span>Color 2</span>
+            <input type="color" id="color2" value="#e85d04" />
+            <input type="text" id="color2Hex" value="#e85d04" class="hex" />
+          </label>
+          <p class="hint">Default: black & white. Sync hex with color picker (RGB).</p>
+        </fieldset>
+        <label class="fill-row">
+          <span>Text fill color</span>
+          <input type="color" id="fillColor" value="#000000" />
+          <input type="text" id="fillColorHex" value="#000000" class="hex" />
+        </label>
+        <label class="bg-row">
+          <span>Background</span>
+          <input type="color" id="bgColor" value="#000000" />
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="transparentBg" />
+          <span>Transparent background</span>
+        </label>
+        <label>
+          SVG path (optional)
+          <textarea id="pathInput" rows="4" placeholder="Paste path d attribute, e.g. M 10 10 L 90 90 Z"></textarea>
+        </label>
+        <div class="download-row">
+          <button type="button" id="downloadSvg">Download SVG</button>
+          <button type="button" id="downloadPng">Download PNG</button>
+        </div>
+      </aside>
+      <main class="output-wrap">
+        <div class="a4" id="a4Container">
+          <svg id="strokeSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid meet">
+            <!-- Text and strokes injected by script -->
+          </svg>
+        </div>
+        <p class="a4-label">A4 output</p>
+      </main>
+    </div>
+    <script src="stroke-app.js"></script>
+  </body>
+</html>
